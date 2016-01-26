@@ -13,10 +13,9 @@ Should never crash or exhaust a node’s resources.
 Pick your favorite high-performance, static runtime (Go likely, Rust would be a nice prototype to compare) and implement dogstatsd and a network component that can handle tens or hundreds of thousands of metrics concurrently with minimal impact on the system (e.g. a modern laptop).
 That core has no runtime dependencies (except libc) but can collect system metrics at a high-resolution if needed, given the proper message to turn it on.
 Supervision should be included in this core so that we don’t bring another process in the mix (see gosup for instance).
-Keep Python as an extension language
-	
 
-### We will not reimplement all integrations in whatever new language we pick for the core so we should be able to run the existing checks directly from the core. That likely means spawning a python runtime close to the core (in-memory).
+### Keep Python as an extension language
+We will not reimplement all integrations in whatever new language we pick for the core so we should be able to run the existing checks directly from the core. That likely means spawning a python runtime close to the core (in-memory).
 RPC between the core and a self-standing python process is not terribly desirable for performance reasons.
 
 ### Versioned checks
