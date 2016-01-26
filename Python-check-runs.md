@@ -31,9 +31,9 @@ Cons:
 
 # python <-> go interface
 
-- json ?
+- json
 - binary format:
-    - [Flat buffers](https://google.github.io/flatbuffers/) (Recommend by json for the new payload format)
+    - [Flat buffers](https://google.github.io/flatbuffers/) (Recommend by json for the new payload format but doesn't seem to have great perfs in python)
     - protobuf
     - msgpack
 - Other ?
