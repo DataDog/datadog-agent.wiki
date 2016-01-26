@@ -27,7 +27,7 @@ Every check is versioned and the version is sent with the data to allow for on-t
 The current Agent requires a restart in order to pick up changes to its configuration (file-based, environment-based, network-based).
 
 ### Configuration can live anywhere and can be changed anytime
-	We started with file-based YAML configuration, controlled by Chef or Puppet at scale. Containerized environments make this approach less natural (though we still need in the bare metal case).
+We started with file-based YAML configuration, controlled by Chef or Puppet at scale. Containerized environments make this approach less natural (though we still need in the bare metal case).
 In addition we want to support environment-based configuration (the Docker default) as well as an optional use of etcd/consul/zookeeper.
 
 ### Same security profile as current
