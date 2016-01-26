@@ -38,4 +38,6 @@ Cons:
     - msgpack
 - Other ?
 
+# Versioning
+Versioning will come thanks to the integration SDK
 
