@@ -6,7 +6,7 @@ RPC between the core and a self-standing python process is not terribly desirabl
 [main.go](https://github.com/DataDog/datadog-agent/blob/master/src/go/main.go) is a POC that is able to start a python interpreter using [go bindings for the C Python API](https://github.com/sbinet/go-python)
 
 
-# Scheduling
+### Scheduling
 This collector would run in a separate go routine, one instance at a time sequentially (because of the GIL limitations that we won't be able to overcome in a single process model).
 
 This implies to port all current "Network Checks" (python checks that runs asynchronously) to the Go plugin system:
@@ -29,7 +29,7 @@ Cons:
 - More complexity that can lead more critical bugs 
 - Harder to debug
 
-# python <-> go interface
+### python <-> go interface
 
 - json
 - binary format:
@@ -38,6 +38,6 @@ Cons:
     - msgpack
 - Other ?
 
-# Versioning
+### Versioning
 Versioning will come thanks to the integration SDK
 
