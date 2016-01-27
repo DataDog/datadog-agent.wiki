@@ -7,3 +7,7 @@
 /etc/datadog-agent/conf.d/cpu/1.yaml
 ```
 - let's kill init_config ?
+
+- Add env variables templating
+- Service discovery is ported
+
