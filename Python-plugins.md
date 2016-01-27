@@ -38,6 +38,9 @@ Cons:
     - msgpack
 - Other ?
 
+### API
+Should be backward compatible with current plugins
+
 ### Versioning
 Versioning will come thanks to the integration SDK
 
