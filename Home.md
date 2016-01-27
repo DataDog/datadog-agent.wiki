@@ -1,4 +1,5 @@
 Welcome to the datadog-agent wiki!
 
 Questions:
-- New name ?
+- New name and naming consistency ? No more dd-agent, ddagent, datadog-agent.
+
