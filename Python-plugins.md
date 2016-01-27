@@ -44,3 +44,5 @@ Should be backward compatible with current plugins
 ### Versioning
 Versioning will come thanks to the integration SDK
 
+### Misc
+The python interpreter should be loaded only if we have python checks enabled
