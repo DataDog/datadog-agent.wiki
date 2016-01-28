@@ -1,3 +1,5 @@
+### Plugins
+
 - Previous yaml files are still valid
 - conf.d.d:
 ```/etc/datadog-agent/datadog.conf
@@ -11,3 +13,6 @@
 - Add env variables templating
 - Service discovery is ported
 
+### Agent conf
+- No need for backward compatibility with datadog.conf (if we change the name to be more consistent)
+- Use toml ? https://github.com/toml-lang/toml
