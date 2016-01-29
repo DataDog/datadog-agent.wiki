@@ -3,13 +3,14 @@
 * Must run in a separate goroutine
 * Must be able to have custom set intervals
 * V1 of the Agent must have the following plugins:
-    - CPU
+    - CPU / CPU by core
     - Network
     - Disk
     - Memory
     - HTTP
     - TCP
     - SNMP
+    - NTP
 
 
 ### Gopsutil
