@@ -6,6 +6,7 @@
     - In memory buffering with a customizable limit
     - Persisting to disk
     - Should be able to flush when restored
+    - Should play well with DST
 
 ### Payload format
 
