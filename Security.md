@@ -4,6 +4,7 @@ For privileged checks we need a separate  sandboxed runtime that communicates wi
 
 ### On Linux
 - Use sudoer file ?
+    - e.g.: `dd-agent ALL=(ALL) NOPASSWD:/usr/bin/find`
 
 
 ### On Windows
