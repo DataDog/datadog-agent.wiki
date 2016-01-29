@@ -11,9 +11,11 @@
     - TCP
     - SNMP
 
-Note:
-[gopsutil](https://github.com/shirou/gopsutil) will help a lot
 
+### Gopsutil
+[gopsutil](https://github.com/shirou/gopsutil) will help a lot and should be used.
+
+However it might be missing some functionalities and we might have to fork/maintain it.
 
 ### API
 To be determined
