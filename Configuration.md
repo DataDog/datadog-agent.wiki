@@ -14,5 +14,5 @@
 - Service discovery is ported
 
 ### Agent conf
-- Let's try to keep datadog.conf unless there is something that would bite us if we change the name to be more consistent
+- Let's try to keep datadog.conf unless there is something that would bite us
 - Use toml ? https://github.com/toml-lang/toml
