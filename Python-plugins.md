@@ -26,7 +26,7 @@ Pros of running checks concurrently:
 - Agent doesn't block on a bad state
 
 Cons:
-- More complexity that can lead more critical bugs 
+- More complexity that can lead to more critical bugs 
 - Harder to debug
 
 ### python <-> go interface
