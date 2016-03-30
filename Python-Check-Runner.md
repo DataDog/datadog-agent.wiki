@@ -1,4 +1,4 @@
-This is just a proof of concept, to be merged [here](Python-plugins) eventually.
+This is just a **proof of concept**, to be merged [here](Python-plugins) eventually.
 
 Reference branch: https://github.com/DataDog/datadog-agent/tree/massi/check_runner_logic
 
