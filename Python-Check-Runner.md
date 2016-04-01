@@ -32,4 +32,5 @@ type Check struct {
 ```
 To create a new `Check`, use the factory function `NewCheck` passing a pointer to the Python class object. The Python class constructor will be invoked and a pointer to the Python instance stored in the `Check` struct, ready to support calls to the `run` method. Search for and get an instance to the right Python class is not `NewCheck` responsibility
 
-
+### Open issues
+Given the fact we will parse YAML configuration files in the Go world, we need to find a way to pass configuration info to the Python class constructor invoked within `NewCheck`. The problem is that we don't have a fixed format for configuration files and we expect the YAML parser to return different data structures for different checks. We need to translate those data structures of type `map[interface{}]interface{}` to something Python can understand (likely a dictionary).
