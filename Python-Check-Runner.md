@@ -32,7 +32,10 @@ type Check struct {
 ```
 To create a new `Check`, use the factory function `NewCheck` passing a pointer to the Python class object. The Python class constructor will be invoked and a pointer to the Python instance stored in the `Check` struct, ready to support calls to the `run` method. Search for and get an instance to the right Python class is not `NewCheck` responsibility
 
-### Open issues
+## CollectChecks
+`CollectChecks` is a function responsible to search for a list of Python module names passed in as a parameter in known filesystem paths (for now, the `checks` subfolder). Once found the Python module, it tries to import it. If success, it scans symbols within the module searching for an `AgentCheck` Python subclass. If found, it searches for a YAML config file using the naming convention `<module_name>.conf` in a known filesystem path (for now, `conf.d` subfolder). Data contained in the config file is unmarshalled, then `NewCheck` is called.
+
+## Open issues
 Given the fact we will parse YAML configuration files in the Go world, we need to find a way to pass configuration info to the Python class constructor invoked within `NewCheck`. The problem is that we don't have a fixed format for configuration files and we expect the YAML parser to return different data structures for different checks. We need to translate those data structures of type `map[interface{}]interface{}` to something Python can understand (likely a dictionary).
 
 `Run` is a method of the `Check` struct, it invokes the `run` method on a Python check instance and collects the results. What are results and which format we should use is still open.
