@@ -18,5 +18,18 @@ The [`Start`](https://github.com/DataDog/datadog-agent/blob/massi/check_runner_l
 
 Python checks are [collected and imported](https://github.com/DataDog/datadog-agent/blob/massi/check_runner_logic/py/pycheckrunner.go#L62) once and stored in a local registry. We can support methods to reload the registry at runtime without restarting the process.
 
-Using a timer, we extract `Check`s from the registry and [send them](https://github.com/DataDog/datadog-agent/blob/massi/check_runner_logic/py/pycheckrunner.go#L62) to the processing channel so that the `Runner` can do its job. This way we can support different scheduling policies, for example using different timers for different set of checks, or using more than one channel and use them as priority queues.
+Using a timer, we extract `Check`s from the registry and [send them](https://github.com/DataDog/datadog-agent/blob/massi/check_runner_logic/py/pycheckrunner.go#L62) to the processing channel so that the `Runner` can do its job. This way we can support different scheduling policies, for example using different timers for different set of checks, or using more than one channel as priority queues.
+
+## Check
+A `Check` is a simple `struct`:
+```
+type Check struct {
+	Instance   *python.PyObject
+	ClassName  string
+	ModuleName string
+	Config     CheckConfig
+}
+```
+To create a new `Check`, use the factory function `NewCheck` passing a pointer to the Python class object. The Python class constructor will be invoked and a pointer to the Python instance stored in the `Check` struct, ready to support calls to the `run` method. Search for and get an instance to the right Python class is not `NewCheck` responsibility
+
 
