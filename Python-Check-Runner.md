@@ -28,7 +28,7 @@ type Check interface {
 	String() string
 }
 ```
-Not something that we might want for now, but using an interface for the run check loop opens the opportunity to run checks that are not defined in Python modules, like Go checks, without changing the design. In the short term, using interfaces simplify testing a lot.
+Not something that we might want for now, but using an interface for the run check loop opens the opportunity to run checks that are not defined in Python modules, like Go checks, without changing the design. In the short term, using interfaces makes testing a lot easier.
 
 ## PythonCheck
 A `PythonCheck` is a simple `struct` implementing the `Check` interface:
