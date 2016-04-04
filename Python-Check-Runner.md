@@ -21,7 +21,17 @@ Python checks are [collected and imported](https://github.com/DataDog/datadog-ag
 Using a timer, we extract `Check`s from the registry and [send them](https://github.com/DataDog/datadog-agent/blob/massi/check_runner_logic/py/pycheckrunner.go#L62) to the processing channel so that the `Runner` can do its job. This way we can support different scheduling policies, for example using different timers for different set of checks, or using more than one channel as priority queues.
 
 ## Check
-A `Check` is a simple `struct`:
+`Check` is an interface for types capable to be run:
+```
+type Check interface {
+	Run() (CheckResult, error)
+	String() string
+}
+```
+Not something that we might want for now, but using an interface for the run check loop opens the opportunity to run checks that are not defined in Python modules, like Go checks, without changing the design.
+
+## PythonCheck
+A `PythonCheck` is a simple `struct`:
 ```
 type Check struct {
 	Instance   *python.PyObject
