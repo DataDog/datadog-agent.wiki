@@ -14,7 +14,7 @@ The component has the responsibility to search for, import and sequentially run 
 ## Basic architecture
 TL;DR: Share memory by communication.
 
-The [`Start`](https://github.com/DataDog/datadog-agent/blob/massi/check_runner_logic/agentmain/main.go#L26) function in the `agentmain` package fires the runner loop. After initializing the CPython environment, it executes the [`Runner`](https://github.com/DataDog/datadog-agent/blob/massi/check_runner_logic/py/pycheckrunner.go#L149) in a separate goroutine. The `Runner` waits for `Check`s over an unbuffered channel and runs them as they arrive. We might execute more than one `Runner` (thus supporting concurrent checks), even if we don't know what are the implications at the CPython level.
+The [`Start`](https://github.com/DataDog/datadog-agent/blob/massi/check_runner_logic/agentmain/main.go#L33) function in the `agentmain` package fires the runner loop. After initializing the CPython environment, it executes the [`Runner`](https://github.com/DataDog/datadog-agent/blob/massi/check_runner_logic/py/pycheckrunner.go#L83) in a separate goroutine. The `Runner` waits for `Check`s over an unbuffered channel and runs them as they arrive. We might execute more than one `Runner` (thus supporting concurrent checks), even if we don't know what are the implications at the CPython level.
 
 Python checks are [collected and imported](https://github.com/DataDog/datadog-agent/blob/massi/check_runner_logic/py/pycheckrunner.go#L62) once and stored in a local registry. We can support methods to reload the registry at runtime without restarting the process.
 
