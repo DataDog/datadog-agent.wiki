@@ -31,7 +31,7 @@ type Check interface {
 Not something that we might want for now, but using an interface for the run check loop opens the opportunity to run checks that are not defined in Python modules, like Go checks, without changing the design.
 
 ## PythonCheck
-A `PythonCheck` is a simple `struct`:
+A `PythonCheck` is a simple `struct` implementing the `Check` interface:
 ```
 type Check struct {
 	Instance   *python.PyObject
