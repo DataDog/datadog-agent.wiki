@@ -49,7 +49,7 @@ The function returns a list of `Check` instances, can be invoked multiple times 
 
 ## Open issues
 #### Parse config files
-Given the fact we will parse YAML configuration files in the Go world, we need to find a way to pass configuration info to the Python class constructor invoked within `NewCheck`. The problem is that we don't have a fixed format for configuration files and we expect the YAML parser to return different data structures for different checks. We need to translate those data structures of type `map[interface{}]interface{}` to something Python can understand, like a dictionary of "things". We need to use a lot of reflection here and code might smell.
+Given the fact we will parse YAML configuration files in the Go world, we need to find a way to pass configuration info to the Python class constructor invoked within `NewCheck`. The problem is that we don't have a fixed format for configuration files and we expect the YAML parser to return different data structures for different checks. We need to translate those data structures of type `map[interface{}]interface{}` to something Python can understand, like a dictionary of "things". We need to use a lot of reflection here, need to profile it even if I don't expect a huge impact since checks would be collected only at startup/reload.
 
 #### Marshal run results
 `Run` is a method of the `Check` struct, it invokes the `run` method on a Python check instance and collects the results. What "results" are and which format we should use is still open, although the prototype is currently using JSON. My idea here is to keep using JSON and provide a set of benchmarks so we can easily evaluate the advantages of different formats (like binary formats) or different approaches.
