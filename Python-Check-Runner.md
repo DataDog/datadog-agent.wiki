@@ -48,7 +48,7 @@ To create a new `Check`, use the factory function `NewCheck` passing a pointer t
 The function returns a list of `Check` instances, can be invoked multiple times and can run on a separate goroutine.
 
 ## Parse config files
-We parse YAML configuration files in the Go world, storing results as interfaces in a map like this `rawData map[string]interface{}`. Since we need this configuration to instantiate its own Python check, we convert values in the maps to the right Python types and store them in a Python dictionary that is eventually passed to the check constructor. Even if the conversion uses a lot of reflection, given the fact configuration files are quite small and the whole process is executed in memory, performances penalties should be negligible, still it'd be useful to measure.
+We parse YAML configuration files in the Go world, storing results as interfaces in a map like this `rawData map[string]interface{}`. Since we need this configuration to instantiate its own Python check, we convert values in the maps to the right Python types and store them in a Python dictionary that is eventually passed to the check constructor. Even if the conversion uses a lot of reflection, given the fact configuration files are quite small and the whole process is executed in memory, performances penalties should be negligible, still it'd be useful to measure. To make the conversion/introspection process more readable, I used [this package](https://github.com/mitchellh/reflectwalk) from HashiCorp.
 
 ## Open issues
 #### Marshal run results
