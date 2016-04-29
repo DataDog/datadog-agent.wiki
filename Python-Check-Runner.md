@@ -2,6 +2,8 @@ This is just a **proof of concept**, to be merged [here](Python-plugins) eventua
 
 Reference branch: https://github.com/DataDog/datadog-agent/tree/massi/check_runner_logic
 
+Presentation: https://docs.google.com/a/datadoghq.com/presentation/d/1NfUkSESxjJ-emBm1gVsZuJl4Eg3i3O3vqQdEWboTdDU/edit?usp=sharing
+
 ## Abstract
 The component has the responsibility to search for, import and sequentially run Python checks shipped with the agent.
 
