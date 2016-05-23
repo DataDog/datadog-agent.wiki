@@ -23,7 +23,7 @@ Python checks are [collected and imported](https://github.com/DataDog/datadog-ag
 Using a timer, we extract `Check`s from the registry and send them to the processing channel so that the `Runner` can do its job. This way we can support different scheduling policies, for example using different timers for different set of checks, or using more than one channel as priority queues.
 
 ## Check
-`Check` is an interface for types capable to be run:
+`Check` is an interface for types capable to be "run":
 ```
 type Check interface {
 	Run() (CheckResult, error)
