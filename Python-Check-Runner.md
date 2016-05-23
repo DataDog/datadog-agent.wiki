@@ -10,7 +10,7 @@ The component has the responsibility to search for, import and sequentially run 
 ## Requirements
  * run only if needed (i.e. Python checks were found)
  * able to reload/update Python checks without restarting the whole process
- * checks are run sequentially
+ * checks can run sequentially
  * the component must be asynchronous (i.e. not blocking other agent operations)
 
 ## Basic architecture
