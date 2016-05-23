@@ -30,19 +30,18 @@ type Check interface {
 	String() string
 }
 ```
-Not something that we might want for now, but using an interface for the run check loop opens the opportunity to run checks that are not defined in Python modules, like Go checks, without changing the design. In the short term, using interfaces makes testing a lot easier.
+Using an interface for the run check loop opens the opportunity to run checks that are not defined in Python modules, like Go checks, without changing the design. In the short term, using interfaces makes testing a lot easier.
 
 ## PythonCheck
 A `PythonCheck` is a simple `struct` implementing the `Check` interface:
 ```
-type Check struct {
+type PythonCheck struct {
 	Instance   *python.PyObject
-	ClassName  string
 	ModuleName string
 	Config     CheckConfig
 }
 ```
-To create a new `Check`, use the factory function `NewCheck` passing a pointer to the Python class object. The Python class constructor will be invoked and a pointer to the Python instance stored in the `Check` struct, ready to support calls to the `run` method. Search for and get an instance to the right Python class is not `NewCheck` responsibility
+To create a new `PythonCheck`, use the factory function `NewPythonCheck` passing a pointer to the Python class object. The Python class constructor will be invoked and a pointer to the Python instance stored in the struct, ready to support calls to the `run` method. Search for and get an instance to the right Python class is not `NewPythonCheck`'s responsibility
 
 ## CollectChecks
 `CollectChecks` is a function responsible to search for a list of Python module names passed in as a parameter in known filesystem paths (for now, the `checks` subfolder). Once found the Python module, it tries to import it. If success, it scans symbols within the module searching for an `AgentCheck` Python subclass. If found, it searches for a YAML config file using the naming convention `<module_name>.conf` in a known filesystem path (for now, `conf.d` subfolder). Data contained in the config file is unmarshalled, then `NewCheck` is called.
@@ -55,4 +54,3 @@ We parse YAML configuration files in the Go world, storing results as interfaces
 ## Open issues
 #### Marshal run results
 `Run` is a method of the `Check` struct, it invokes the `run` method on a Python check instance and collects the results. What "results" are and which format we should use is still open, although the prototype is currently using JSON. My idea here is to keep using JSON and provide a set of benchmarks so we can easily evaluate the advantages of different formats (like binary formats) or different approaches.
-
