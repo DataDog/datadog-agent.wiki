@@ -54,3 +54,6 @@ We parse YAML configuration files in the Go world, storing results as interfaces
 ## Open issues
 #### Marshal run results
 `Run` is a method of the `Check` struct, it invokes the `run` method on a Python check instance and collects the results. What "results" are and which format we should use is still open, although the prototype is currently using JSON. My idea here is to keep using JSON and provide a set of benchmarks so we can easily evaluate the advantages of different formats (like binary formats) or different approaches.
+
+## Further experiments
+I was able to expose Go functions to Python checks running in the same process. This approach could be used to expose the DogstatsD server directly to Python, skipping entirely the JSON de/serialize process.
