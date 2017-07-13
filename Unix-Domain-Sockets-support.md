@@ -73,7 +73,7 @@ Other transmission errors should be treated as one of these two cases, on the cr
 
 ## Testing methodology
 
-Start the dogstatsd6, either locally or with [the docker image](https://github.com/DataDog/datadog-agent/blob/master/Dockerfiles/dogstatsd/socat-proxy/README.md)
+Start the dogstatsd6 server, either locally or with [the docker image](https://github.com/DataDog/datadog-agent/blob/master/Dockerfiles/dogstatsd/socat-proxy/README.md)
 
 Write a loop that is sending a significant amount of packets to the statsd library. This python example sends 20k packets/seconds, which dogstatsd6 is able to handle on most systems:
 
@@ -85,7 +85,10 @@ def loop(s):
         time.sleep(0.005)
 ```
 
+- Start the client loop before dogstatsd6. Library should gracefully drop packets (and optionally throw errors if in strict mode)
+- When dogstatsd6 creates the socket and starts listening, the UDS traffic should start automatically
 - The metric should be stable on the frontend, and consistent with the value target set in the code
 - The CPU usage of the client loop should be similar to UDP CPU usage, system load should be too
-- **TODO**: implement a test for timeouting calls (handle `SIGTSTP` and `SIGCONT`?).
-- 
+- When killing dogstatsd6, the client library should gracefully handle errors (drop packets, optionally throw errors if in strict mode). CPU usage should not increase significantly because of the error handling
+- When dogstatsd6 re-spawns, the UDS traffic should resume automatically
+- **TODO**: _implement a test for timeouting calls (handle `SIGTSTP` and `SIGCONT`?). Timeout behavior was tested by modifying the code to produce an unresponsive dsd_
