@@ -91,4 +91,5 @@ def loop(s):
 - The CPU usage of the client loop should be similar to UDP CPU usage, system load should be too
 - When killing dogstatsd6, the client library should gracefully handle errors (drop packets, optionally throw errors if in strict mode). CPU usage should not increase significantly because of the error handling
 - When dogstatsd6 re-spawns, the UDS traffic should resume automatically
+- Shorten the reception buffer with `sysctl net.unix.max_dgram_qlen=5` and restart dogstatsd
 - When dogstatsd6 stops processing packets (send the signal `SIGSTOP` / 19), the library drops the packets and does not stop. When resuming (send the `SIGCONT` / 18 signal),the UDS traffic should resume automatically
