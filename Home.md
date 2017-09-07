@@ -1,3 +1,5 @@
 # Welcome to the datadog-agent wiki!
 
-Documentation is on https://github.com/DataDog/datadog-agent/tree/master/docs
+Documentation is [here](https://github.com/DataDog/datadog-agent/tree/master/docs).
+
+Wiki pages in this repository are being phased out.
