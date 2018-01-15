@@ -1,13 +1,13 @@
-This page tracks the state of Unix Domain Sockets support for DogStatsD6 and its client libraries. It will evolve to include other "servers" (trace-agent) once they start implementing it.
+This page tracks the state of Unix Domain Sockets support for DogStatsD6 and its client libraries. It will evolve to include other "servers" (trace-agent/log-agent) once they start implementing it.
 
 # Background
 
-Unix Domain Sockets (UDS) and network sockets (INET) share the same semantics, the main difference being that network sockets initiate connection via a (host, port) pair while UDS connect via a file path. Although subtle behavior differences (to be documented here) exists, **datagram** sockets are the equivalent of **UDP** stateless transmission and **stream** sockets mirror **TCP**'s stateful connection.
+Unix Domain Sockets (UDS) and network sockets (INET) share the same semantics, the main difference being that network sockets initiate connection via a (host, port) pair while UDS connect via a file path. Although subtle behaviour differences (documented here) exists, **datagram** sockets are the equivalent of **UDP** stateless transmission and **stream** sockets mirror **TCP**'s stateful connection.
 
 ## Benefits
 
 - Although sending UDP packets to `localhost:8125` works great on "bare metal" hosts, IP routing becomes a challenge on containerized environments. We would need to rely on orchestrator-specific routing configuration, and autodetection is hindered by UDP's lack of error detection. UDS works transparently through the docker volume system that is consistently supported on every orchestrator, allowing for a easier and standardized setup
-- On most unices, sockets have an ancillary data channel for metadata. This allows us to retrieve the PID of the client and tag metrics accordingly. **As the implementations differ between unices, the first iteration will only support Linux**.
+- On most unices, sockets have an ancillary data channel for metadata. This allows us to retrieve the PID of the client and tag metrics accordingly. **As the implementations differ between unices, only Linux is supported for now**.
 
 ## Challenges
 
@@ -15,7 +15,7 @@ Although adding support for UDS will be easy as most languages handle both with 
 
 ### Datagram sockets
 
-- Contrary to UDP, datagram sockets have connection and transmission errors instead of silently dropping packets. Although that will be leveraged in the `strict mode` to allow for client-side error detections, we want the default mode to mimic the legacy mode and be resilient at the cost of packet drop
+- Contrary to UDP, datagram sockets have connection and transmission errors instead of silently dropping packets. Although that can be leveraged to allow for client-side error detections, we want the default behaviour to mimic UDP and be resilient at the cost of packet drop
 - Connection will fail if the server is not listening (starting / restarting / dead). Client needs to retry on error
 - Connection will be dropped if the server has restarted. Client needs to disconnect and reconnect for communication to be restored
 - Transmission is blocking: the kernel keeps an internal queue (its size in packets can be queried with `sysctl net.unix.max_dgram_qlen`), but blocks when it is full instead of dropping like UDP
@@ -29,19 +29,15 @@ To be investigated
 
 # Servers
 
-## DogStatsD6 state
-
-- [x] Initial UDS support
-- [ ] Telemetry (`datadog.dogstatsd.packet.count` and friends)
-- [ ] UDS origin detection for container tagging
-- [ ] Throughput benchmarks and optimization
-
 # Client libraries state
 
-|  | UDS traffic | Tested | Strict mode |
-|--------|-------------|--------|-------------|
-| [Python](https://github.com/DataDog/datadogpy) | [Yes](https://github.com/DataDog/datadogpy/pull/199) | Yes | No |
-| [Ruby](https://github.com/DataDog/dogstatsd-ruby) | [PR](https://github.com/DataDog/dogstatsd-ruby/pull/55) | No | No |
+## Up to date
+- [Python](https://github.com/DataDog/datadogpy/pull/199)
+- [Ruby](https://github.com/DataDog/dogstatsd-ruby/pull/61)
+- [Golang](https://github.com/DataDog/datadog-go/pull/37)
+
+## WIP
+- [Java](https://github.com/DataDog/java-dogstatsd-client/pull/42)
 
 # Implementing UDS support for statsd client libraries
 
@@ -55,7 +51,7 @@ For consistency, we should use the same configuration option for all implementat
 
 ## Error handling
 
-This is the default behavior the client library should use, if the `socket_strict_mode` option is not set, in order to mimic UDP's lack error handling. Based on the [datadogpy implementation](https://github.com/DataDog/datadogpy/pull/199#issuecomment-304624865), these are the type of errors one should expect, although specifics will vary from one language to another.
+This is the default behavior the client library should use if the `socket_strict_mode` option is not set, in order to mimic UDP's lack error handling. Based on the [datadogpy implementation](https://github.com/DataDog/datadogpy/pull/199#issuecomment-304624865), these are the type of errors one should expect, although specifics will vary from one language to another.
 
 As logging can become very spammy (one line per packet if the server is down), we don't implement it to avoid performance issues. Strict mode should be used if that is needed: library will still drop the packet but raise an error/exception and leave the error handling to the client application. **Retry/queuing/redirecting logic should not be implemented in our libraries or accepted as PRs**.
 
@@ -73,9 +69,9 @@ Other transmission errors should be treated as one of these two cases, on the cr
 
 ## Testing methodology
 
-Start the dogstatsd6 server, either locally or with [the docker image](https://github.com/DataDog/datadog-agent/blob/master/Dockerfiles/dogstatsd/socat-proxy/README.md)
+Start the dogstatsd6 server, either locally or with [the docker image](https://github.com/DataDog/datadog-agent/blob/master/Dockerfiles/dogstatsd/alpine/README.md)
 
-Write a loop that is sending a significant amount of packets to the statsd library. This python example sends 20k packets/seconds, which dogstatsd6 is able to handle on most systems:
+Write a loop that is sending a significant amount of packets via the statsd library. This python example sends 20k packets/seconds, which dogstatsd6 is able to handle on most systems:
 
 ```
 def loop(s):
